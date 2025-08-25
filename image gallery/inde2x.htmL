@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Image Gallery</title>
+  <style>
+    /* Gallery Container */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0, 0, 0, 0.9);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+    }
+
+    .close, .prev, .next {
+      position: absolute;
+      color: #fff;
+      font-size: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      user-select: none;
+      padding: 10px;
+    }
+
+    .close {
+      top: 20px;
+      right: 35px;
+    }
+
+    .prev, .next {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .prev {
+      left: 20px;
+    }
+
+    .next {
+      right: 20px;
+    }
+
+    @media (max-width: 600px) {
+      .prev, .next, .close {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Image Gallery</h1>
+
+  <div class="gallery">
+    <!-- Replace these with your own image URLs or local images -->
+    <img src="https://picsum.photos/id/1015/600/400" alt="Image 1">
+    <img src="https://picsum.photos/id/1016/600/400" alt="Image 2">
+    <img src="https://picsum.photos/id/1018/600/400" alt="Image 3">
+    <img src="https://picsum.photos/id/1020/600/400" alt="Image 4">
+    <img src="https://picsum.photos/id/1024/600/400" alt="Image 5">
+    <img src="https://picsum.photos/id/1025/600/400" alt="Image 6">
+  </div>
+
+  <!-- Modal -->
+  <div class="modal" id="imageModal">
+    <span class="close" id="closeBtn">&times;</span>
+    <img class="modal-content" id="modalImg">
+    <span class="prev" id="prevBtn">&#10094;</span>
+    <span class="next" id="nextBtn">&#10095;</span>
+  </div>
+
+  <script>
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+    const closeBtn = document.getElementById("closeBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const images = document.querySelectorAll(".gallery img");
+
+    let currentIndex = 0;
+
+    // Open Modal
+    images.forEach((img, index) => {
+      img.addEventListener("click", () => {
+        currentIndex = index;
+        openModal();
+      });
+    });
+
+    function openModal() {
+      modal.style.display = "flex";
+      modalImg.src = images[currentIndex].src;
+    }
+
+    // Close Modal
+    closeBtn.onclick = () => {
+      modal.style.display = "none";
+    };
+
+    // Navigate
+    prevBtn.onclick = () => {
+      currentIndex = (currentIndex - 1 + images.length) % images.length;
+      modalImg.src = images[currentIndex].src;
+    };
+
+    nextBtn.onclick = () => {
+      currentIndex = (currentIndex + 1) % images.length;
+      modalImg.src = images[currentIndex].src;
+    };
+
+    // Close modal on outside click
+    window.onclick = (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    };
+
+    // Close on Esc key
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>
